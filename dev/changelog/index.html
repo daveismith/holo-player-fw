@@ -1360,14 +1360,25 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Unreleased">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#120-2026-11-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2.0 - 2026-11-28
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2.0 - 2026-11-28">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#added" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Fixed
+        Added
       </span>
     </span>
   </a>
@@ -1386,29 +1397,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Added
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changed
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Fixed
@@ -1447,7 +1436,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_2" class="md-nav__link">
+  <a href="#changed_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1458,7 +1447,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Fixed
@@ -1558,7 +1547,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_3" class="md-nav__link">
+  <a href="#changed_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1706,14 +1695,25 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Unreleased">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#120-2026-11-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2.0 - 2026-11-28
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2.0 - 2026-11-28">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#added" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Fixed
+        Added
       </span>
     </span>
   </a>
@@ -1732,29 +1732,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Added
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changed
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Fixed
@@ -1793,7 +1771,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_2" class="md-nav__link">
+  <a href="#changed_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1804,7 +1782,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Fixed
@@ -1904,7 +1882,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_3" class="md-nav__link">
+  <a href="#changed_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -2011,38 +1989,8 @@
 <p>The version is not written down anywhere in the source. ESP-IDF derives it from <code>git describe</code>,
 so the release tag is the version baked into the image and reported by <code>version</code> and <code>ota</code>. See
 <a href="../RELEASING/">RELEASING.md</a>.</p>
-<h2 id="unreleased"><a href="https://github.com/daveismith/holo-player-fw/compare/v1.1.0...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>A twitch or a scan with a time limit holds at that time</strong> (Motion's <code>time_limit_ms</code>, the HTTP API's
-  <code>time_s</code>, the console's <code>-t</code>): a timed scan never ended before, a fault in the kit's holo engine, which
-  looked at the time only between a motion's segments. A glance or a sweep in flight at the limit now
-  stops there. The kit pin is <code>c9cc126</code>, which also brings the kit's Cyphal client, off in this firmware
-  (its <code>cyphal</code>, <code>libcanard</code> and <code>canbus</code> objects are those of <code>38dcbf9</code> but for one line-number constant).</li>
-</ul>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
-<ul>
-<li>
-<p><strong>The DSDL generator moved to <code>r2_cyphal_dsdl</code></strong> (<code>external/r2_cyphal_dsdl/tools/gen_dsdl.py</code>), where
-  the dome panel's firmware runs it too, and <code>tools/gen_dsdl.py</code> is gone. The pin is <code>137f454</code>; the types
-  are unchanged, and the headers it generates here are byte for byte those committed before.</p>
-</li>
-<li>
-<p><strong>The kit pin is <code>38dcbf9</code></strong>: the kit's Cyphal node can now be built as a plug-and-play allocator
-  (<code>CONFIG_CYPHAL_PNP_ALLOCATOR</code>), off in this firmware, whose <code>cyphal</code> objects are identical to before
-  except one line-number constant.</p>
-</li>
-<li><strong>The CAN controller wrapper, libcanard and the Cyphal node are the kit's</strong> (<code>canbus</code>, <code>libcanard</code>
-  and <code>cyphal</code> in <code>external/esp-console-kit</code>, shared with the dome panel's firmware), and this
-  repository's copies of them are gone, with the <code>external/libcanard</code> and
-  <code>external/public_regulated_data_types</code> submodules (now the kit's <code>third_party/</code>). Nothing the board
-  does changed: the Kconfig values and the node's code are the same (the kit's <code>can</code> gained an optional
-  print hook, a NULL check on its pin callback and Kconfig symbols for its task, defaulting to this
-  board's values), and the image is 112 bytes larger. The holo's own Cyphal types (<code>r2/holo/</code>, with the
-  port table) moved to <code>main/dsdl/</code>; <code>tools/gen_dsdl.py</code> generates only those, and checks the kit's DSDL
-  revision; <code>tools/can_check.py</code> loads the kit's; <code>make unit-test</code> builds the kit's node tests against
-  the holo's port table. Clone with <code>--recursive</code>.</li>
-</ul>
+<h2 id="unreleased"><a href="https://github.com/daveismith/holo-player-fw/compare/v1.2.0...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="120-2026-11-28"><a href="https://github.com/daveismith/holo-player-fw/releases/tag/v1.2.0">1.2.0</a> - 2026-11-28<a class="headerlink" href="#120-2026-11-28" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong><code>can</code></strong>: plain CAN frames on the host link's pins A and B, for checking a CAN transceiver and
@@ -2083,10 +2031,10 @@ so the release tag is the version baked into the image and reported by <code>ver
   counters beside it (<code>error-warning</code> at 96, <code>error-passive</code> at 128); <code>bus errors</code> counts every
   error but lost arbitration, CRC errors on received frames included; and <code>can send</code> while
   bus-off, or <code>can recover</code> when not, refuses without an error line from the driver.</li>
-<li><strong>libcanard</strong> v4.0.0 (<code>external/libcanard</code>) and the DSDL (<code>external/public_regulated_data_types</code>)
-  as submodules. A build needs libcanard (<code>git submodule update --init</code>); the DSDL is needed only
-  by <code>tools/gen_dsdl.py</code> and the hardware tests. The C headers for the data types are generated
-  by <code>tools/gen_dsdl.py</code> (Nunavut) and committed, so the build needs no Python packages.</li>
+<li><strong><code>r2_cyphal_dsdl</code></strong> (<code>external/r2_cyphal_dsdl</code>, at <code>a7cbbfb</code>) as a submodule: the holo's own Cyphal
+  types and port table, and the generator (<code>tools/gen_dsdl.py</code> there, Nunavut) that makes the C headers
+  in <code>main/dsdl/</code> from them and the port defaults from the port table, checking the kit's standard DSDL
+  revision. The headers are committed, so the build needs no Python packages.</li>
 <li><strong>Tests</strong>: <code>make unit-test</code> builds the node's unique ID, pseudo-ID, name rules, parsing and
   plug-and-play's request, reply, timing and in-use check with the computer's compiler;
   <code>make can-test</code> runs the hardware tests in <code>tests/hardware/</code> (pytest and pycyphal, through a
@@ -2163,17 +2111,20 @@ so the release tag is the version baked into the image and reported by <code>ver
   written with the same checks. <code>cyphal</code> shows the services' counters and the worker that does
   their waiting (a register's write to flash, a restart, identify), so that the node's own task
   never waits.</li>
-<li><strong><code>r2_cyphal_dsdl</code></strong> (<code>external/r2_cyphal_dsdl</code>, the holo's own Cyphal types and port table) as
-  a submodule; <code>tools/gen_dsdl.py</code> generates the C headers from it and the standard types
-  together, and the port defaults from its port table.</li>
 <li><strong><code>tools/yakut_can.py</code></strong> (<code>make yakut</code>): Yakut on the board through a gs_usb adapter on macOS,
   opening and closing the adapter only while the board is quiet; registers only (it refuses
   <code>execute-command</code>, by every name Yakut's click version gives it, and calls to ExecuteCommand, during
   which a candleLight stopped passing frames on the bench, and what would leave the board never quiet
   as the adapter closes).</li>
 </ul>
-<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>esp-console-kit moved from <code>2276e73</code> to <code>a95ebb0</code></strong> (its main). It brings the CAN controller
+  wrapper (<code>canbus</code>), libcanard v4.0.0 and the Cyphal node (<code>cyphal</code>) this firmware's CAN support is
+  built on, shared with the dome panel's firmware; <code>GET /api/v1/events</code> in chunks (below); the holo
+  engine's timed scan fix (Fixed); and, for the dome panel, radio and MAC handling for its ESP32-P4,
+  <code>CMD_I2C_DEFAULT_PORT</code>, a plug-and-play allocator and a Cyphal service client, all off or unchanged
+  on this board. Clone with <code>--recursive</code>: the kit's <code>third_party/libcanard</code> is needed to build.</li>
 <li><strong>The host link on CAN</strong> (<code>link mode can</code>): <code>link</code> shows the pins and who has them ("for the
   Cyphal node"), and leaves out the protocol, baud rate, address, groups, events and counters,
   which CAN doesn't use; they stay saved for UART and RS485, and the console says so when one is
@@ -2234,11 +2185,13 @@ so the release tag is the version baked into the image and reported by <code>ver
   is taken, the paint buffers first. The cost: running out of memory now comes after the show is accepted,
   and ends the animation at once (<code>clip_ended</code> with <code>finished: false</code>, the screen dark, the reason on the
   console).</li>
-<li>esp-console-kit moved to its main (<code>2311a74</code>): radio and MAC handling for the dome panel's ESP32-P4,
-  and <code>CMD_I2C_DEFAULT_PORT</code>; nothing changes on this board.</li>
 </ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>A twitch or a scan with a time limit holds at that time</strong> (Motion's <code>time_limit_ms</code>, the HTTP API's
+  <code>time_s</code>, the console's <code>-t</code>): a timed scan never ended before, a fault in the kit's holo engine, which
+  looked at the time only between a motion's segments. A glance or a sweep in flight at the limit now
+  stops there.</li>
 <li>A timed scene past its time, in the moment before it ends, read as one with no duration: <code>GET
   /scenes</code>'s <code>remaining_s</code> null, the host link's status block 0xFFFF, now 0.</li>
 <li><code>GET /screen</code> could catch a clip that had just started half-recorded (no path, 0 frames). The
@@ -2283,14 +2236,14 @@ and an ESP-IDF 6.1 I2C driver bug that could corrupt memory after a timed-out re
   the network but stays off it until asked (<code>wifi on</code>, a join, or BOOT), and the access point
   only comes on by itself at start when there is no network to rejoin.</li>
 </ul>
-<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>When a motion is cut short because an axis refused it, <code>holo</code>'s status now says which motion,
   how long ago and, when one axis refused it, which -- <code>; &lt;motion&gt; stopped &lt;n&gt; s ago: &lt;reason&gt;
   (&lt;axis&gt;)</code> -- where it said only <code>; stopped: &lt;reason&gt;</code>. The manual's holo page now has a sample status and what each
   line means.</li>
 </ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>An I2C read that timed out could make the next probe of the bus -- the IMU's at start,
   <code>i2cdetect</code>, a servo board's attach -- write a few bytes through a stale pointer in ESP-IDF
@@ -2396,7 +2349,7 @@ updates can also come over Wi-Fi.</p>
 <li><code>make api-smoke HOST=...</code> calls a board's API, follows its event stream, and checks every reply
   against the OpenAPI description; <code>make api-validate</code> checks the description and its examples.</li>
 </ul>
-<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>video play</code> refuses a file it can't play at once, saying why, and leaves the screen alone.
   Before, it stopped what was showing and printed the reason from the player's task.</li>
