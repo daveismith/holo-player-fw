@@ -10,33 +10,7 @@ so the release tag is the version baked into the image and reported by `version`
 
 ## [Unreleased]
 
-### Fixed
-
-- **A twitch or a scan with a time limit holds at that time** (Motion's `time_limit_ms`, the HTTP API's
-  `time_s`, the console's `-t`): a timed scan never ended before, a fault in the kit's holo engine, which
-  looked at the time only between a motion's segments. A glance or a sweep in flight at the limit now
-  stops there. The kit pin is `c9cc126`, which also brings the kit's Cyphal client, off in this firmware
-  (its `cyphal`, `libcanard` and `canbus` objects are those of `38dcbf9` but for one line-number constant).
-
-### Changed
-
-- **The DSDL generator moved to `r2_cyphal_dsdl`** (`external/r2_cyphal_dsdl/tools/gen_dsdl.py`), where
-  the dome panel's firmware runs it too, and `tools/gen_dsdl.py` is gone. The pin is `137f454`; the types
-  are unchanged, and the headers it generates here are byte for byte those committed before.
-
-- **The kit pin is `38dcbf9`**: the kit's Cyphal node can now be built as a plug-and-play allocator
-  (`CONFIG_CYPHAL_PNP_ALLOCATOR`), off in this firmware, whose `cyphal` objects are identical to before
-  except one line-number constant.
-- **The CAN controller wrapper, libcanard and the Cyphal node are the kit's** (`canbus`, `libcanard`
-  and `cyphal` in `external/esp-console-kit`, shared with the dome panel's firmware), and this
-  repository's copies of them are gone, with the `external/libcanard` and
-  `external/public_regulated_data_types` submodules (now the kit's `third_party/`). Nothing the board
-  does changed: the Kconfig values and the node's code are the same (the kit's `can` gained an optional
-  print hook, a NULL check on its pin callback and Kconfig symbols for its task, defaulting to this
-  board's values), and the image is 112 bytes larger. The holo's own Cyphal types (`r2/holo/`, with the
-  port table) moved to `main/dsdl/`; `tools/gen_dsdl.py` generates only those, and checks the kit's DSDL
-  revision; `tools/can_check.py` loads the kit's; `make unit-test` builds the kit's node tests against
-  the holo's port table. Clone with `--recursive`.
+## [1.2.0] - 2026-11-28
 
 ### Added
 
@@ -78,10 +52,10 @@ so the release tag is the version baked into the image and reported by `version`
   counters beside it (`error-warning` at 96, `error-passive` at 128); `bus errors` counts every
   error but lost arbitration, CRC errors on received frames included; and `can send` while
   bus-off, or `can recover` when not, refuses without an error line from the driver.
-- **libcanard** v4.0.0 (`external/libcanard`) and the DSDL (`external/public_regulated_data_types`)
-  as submodules. A build needs libcanard (`git submodule update --init`); the DSDL is needed only
-  by `tools/gen_dsdl.py` and the hardware tests. The C headers for the data types are generated
-  by `tools/gen_dsdl.py` (Nunavut) and committed, so the build needs no Python packages.
+- **`r2_cyphal_dsdl`** (`external/r2_cyphal_dsdl`, at `a7cbbfb`) as a submodule: the holo's own Cyphal
+  types and port table, and the generator (`tools/gen_dsdl.py` there, Nunavut) that makes the C headers
+  in `main/dsdl/` from them and the port defaults from the port table, checking the kit's standard DSDL
+  revision. The headers are committed, so the build needs no Python packages.
 - **Tests**: `make unit-test` builds the node's unique ID, pseudo-ID, name rules, parsing and
   plug-and-play's request, reply, timing and in-use check with the computer's compiler;
   `make can-test` runs the hardware tests in `tests/hardware/` (pytest and pycyphal, through a
@@ -158,9 +132,6 @@ so the release tag is the version baked into the image and reported by `version`
   written with the same checks. `cyphal` shows the services' counters and the worker that does
   their waiting (a register's write to flash, a restart, identify), so that the node's own task
   never waits.
-- **`r2_cyphal_dsdl`** (`external/r2_cyphal_dsdl`, the holo's own Cyphal types and port table) as
-  a submodule; `tools/gen_dsdl.py` generates the C headers from it and the standard types
-  together, and the port defaults from its port table.
 - **`tools/yakut_can.py`** (`make yakut`): Yakut on the board through a gs_usb adapter on macOS,
   opening and closing the adapter only while the board is quiet; registers only (it refuses
   `execute-command`, by every name Yakut's click version gives it, and calls to ExecuteCommand, during
@@ -169,6 +140,12 @@ so the release tag is the version baked into the image and reported by `version`
 
 ### Changed
 
+- **esp-console-kit moved from `2276e73` to `a95ebb0`** (its main). It brings the CAN controller
+  wrapper (`canbus`), libcanard v4.0.0 and the Cyphal node (`cyphal`) this firmware's CAN support is
+  built on, shared with the dome panel's firmware; `GET /api/v1/events` in chunks (below); the holo
+  engine's timed scan fix (Fixed); and, for the dome panel, radio and MAC handling for its ESP32-P4,
+  `CMD_I2C_DEFAULT_PORT`, a plug-and-play allocator and a Cyphal service client, all off or unchanged
+  on this board. Clone with `--recursive`: the kit's `third_party/libcanard` is needed to build.
 - **The host link on CAN** (`link mode can`): `link` shows the pins and who has them ("for the
   Cyphal node"), and leaves out the protocol, baud rate, address, groups, events and counters,
   which CAN doesn't use; they stay saved for UART and RS485, and the console says so when one is
@@ -229,11 +206,13 @@ so the release tag is the version baked into the image and reported by `version`
   is taken, the paint buffers first. The cost: running out of memory now comes after the show is accepted,
   and ends the animation at once (`clip_ended` with `finished: false`, the screen dark, the reason on the
   console).
-- esp-console-kit moved to its main (`2311a74`): radio and MAC handling for the dome panel's ESP32-P4,
-  and `CMD_I2C_DEFAULT_PORT`; nothing changes on this board.
 
 ### Fixed
 
+- **A twitch or a scan with a time limit holds at that time** (Motion's `time_limit_ms`, the HTTP API's
+  `time_s`, the console's `-t`): a timed scan never ended before, a fault in the kit's holo engine, which
+  looked at the time only between a motion's segments. A glance or a sweep in flight at the limit now
+  stops there.
 - A timed scene past its time, in the moment before it ends, read as one with no duration: `GET
   /scenes`'s `remaining_s` null, the host link's status block 0xFFFF, now 0.
 - `GET /screen` could catch a clip that had just started half-recorded (no path, 0 frames). The
@@ -477,7 +456,8 @@ you can name, flash and report.
   `tools/fs_xfer.py` in esp-console-kit.
 - **Documentation site** built from `manual/`, published per version.
 
-[Unreleased]: https://github.com/daveismith/holo-player-fw/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/daveismith/holo-player-fw/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/daveismith/holo-player-fw/releases/tag/v1.2.0
 [1.1.0]: https://github.com/daveismith/holo-player-fw/releases/tag/v1.1.0
 [1.0.1]: https://github.com/daveismith/holo-player-fw/releases/tag/v1.0.1
 [1.0.0]: https://github.com/daveismith/holo-player-fw/releases/tag/v1.0.0
