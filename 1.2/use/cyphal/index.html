@@ -1,0 +1,2768 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Firmware for the Waveshare ESP32-S3-Touch-LCD-1.28 holoprojector player">
+      
+      
+      
+      
+        <link rel="prev" href="../host-link/">
+      
+      
+        <link rel="next" href="../../troubleshooting/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.63">
+    
+    
+      
+        <title>The board on Cyphal - Holo Player</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.10763589.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.812a03bb.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/installer.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/board.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/api.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-board-on-cyphal" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Holo Player" class="md-header__button md-logo" aria-label="Holo Player" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Holo Player
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The board on Cyphal
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/daveismith/holo-player-fw" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    daveismith/holo-player-fw
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../install/flashing/" class="md-tabs__link">
+          
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../video/" class="md-tabs__link">
+          
+  
+  Use
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/console/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Holo Player" class="md-nav__button md-logo" aria-label="Holo Player" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Holo Player
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/daveismith/holo-player-fw" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    daveismith/holo-player-fw
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Get started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/flashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connect/board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The board
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connect/screen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mounting the screen
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connect/leds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wiring the LED ring
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connect/servos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wiring the servos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connect/host-uart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Host link: UART
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connect/host-rs485/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Host link: RS485
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connect/host-i2c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Host link: I2C
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connect/host-can/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Host link: CAN
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Use
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video clips
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Images
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LED patterns
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../holo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The holoprojector
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Files on the board
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Backing up the settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The board in the browser
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The board over Wi-Fi
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ota/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Updating the firmware
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-link/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The host link
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The board on Cyphal
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The board on Cyphal
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#turning-it-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Turning it on
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-node-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The node-ID
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The node-ID">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-node-id-that-is-already-taken" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A node-ID that is already taken
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What it reports
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What it reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The name
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-unique-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The unique ID
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Status
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Status">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bus-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bus-off
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-holo-on-cyphal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The holo on Cyphal
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The holo on Cyphal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-controller-can-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What a controller can do
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-the-holo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Moving the holo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-light-is-the-led-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The light is the LED ring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#knowing-what-it-is-doing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Knowing what it is doing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenes-the-screen-and-the-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenes, the screen and the ring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The lists
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-as-registers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings as registers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restart-factory-reset-identify" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Restart, factory reset, identify
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-a-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From a computer
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-stays-off-cyphal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What stays off Cyphal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-the-wiring-raw-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Testing the wiring: raw frames
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Console commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/http-api-explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP API explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/host-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Host link protocol
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cyphal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cyphal interface
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/video-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video internals
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#turning-it-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Turning it on
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-node-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The node-ID
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The node-ID">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-node-id-that-is-already-taken" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A node-ID that is already taken
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What it reports
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What it reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The name
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-unique-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The unique ID
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Status
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Status">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bus-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bus-off
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-holo-on-cyphal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The holo on Cyphal
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The holo on Cyphal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-controller-can-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What a controller can do
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-the-holo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Moving the holo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-light-is-the-led-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The light is the LED ring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#knowing-what-it-is-doing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Knowing what it is doing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenes-the-screen-and-the-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenes, the screen and the ring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The lists
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-as-registers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings as registers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restart-factory-reset-identify" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Restart, factory reset, identify
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-a-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From a computer
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-stays-off-cyphal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What stays off Cyphal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-the-wiring-raw-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Testing the wiring: raw frames
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+  
+
+
+<h1 id="the-board-on-cyphal">The board on Cyphal<a class="headerlink" href="#the-board-on-cyphal" title="Permanent link">&para;</a></h1>
+<p>With a <a href="../../connect/host-can/">CAN transceiver</a> on the host link's pins, the board is a node on
+a <a href="https://opencyphal.org">Cyphal</a>/CAN bus. It does what every Cyphal node does, and is a holo:</p>
+<ul>
+<li>it gets a <strong>node-ID</strong>, by plug-and-play or from its settings;</li>
+<li>it sends a <strong>heartbeat</strong> once a second (<code>uavcan.node.Heartbeat</code>);</li>
+<li>it answers <strong><code>uavcan.node.GetInfo</code></strong> with its name, its version and its unique ID;</li>
+<li>its settings are <strong>registers</strong> (<code>uavcan.register.Access</code> and <code>List</code>);</li>
+<li>it <strong>restarts, resets or identifies itself</strong> when told (<code>uavcan.node.ExecuteCommand</code>);</li>
+<li>it says which <strong>ports</strong> it uses every 10 seconds (<code>uavcan.node.port.List</code>);</li>
+<li>and it is a <strong>holo</strong>: its motions, its light (the LED ring), direct moves of its axes, its
+  state, its scenes, its screen, the LED ring's own settings, the board's events, the lists of its
+  scenes and files, and its calibration, with the holo's own types (<a href="#the-holo-on-cyphal">below</a>).</li>
+</ul>
+<p>The node is there to be found, identified, managed and driven, by a dome controller or by a tool
+such as <a href="https://github.com/daveismith/cyphal_service">cyphal_service</a> or Yakut.</p>
+<p>The bus is classic CAN, 1 Mbit/s unless changed. The USB console, Wi-Fi and the web app all work
+alongside it. UART, RS485 and CAN share the same pins, so only one of them runs at a time.</p>
+<h2 id="turning-it-on">Turning it on<a class="headerlink" href="#turning-it-on" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>link mode can
+restart
+</code></pre></div>
+<p>The node then asks the bus for a node-ID by plug-and-play. On a bus with no allocator, give it a
+fixed one first (<code>cyphal id 52</code>: any free one from 0 to 125 on your bus). <code>link mode off</code> (or
+another transport) and a restart turn it off again.</p>
+<h2 id="the-node-id">The node-ID<a class="headerlink" href="#the-node-id" title="Permanent link">&para;</a></h2>
+<p>A node-ID is the board's address on the bus, from 0 to 127.</p>
+<p><strong>By plug-and-play</strong>, which is how it starts out. The board asks the bus for a node-ID, and an
+allocator on the bus gives it one. <code>cyphal_service</code> has an allocator, as does Yakut. The board
+asks at random intervals of 0.15 to 1 second, for as long as it takes, and sends nothing else
+meanwhile: with no allocator on the bus, the rest of the board carries on as usual and <code>cyphal</code>
+shows it waiting.</p>
+<p>The allocator remembers which board it gave which node-ID, so a board gets the same one every
+time. The board itself doesn't save it. It asks again at every start, and runs on its node-ID a
+second or two after the start: never sooner than one, for the <a href="#a-node-id-that-is-already-taken">check</a>
+it makes first. Against <code>cyphal_service</code> on the bench it was running 1.1 seconds after its start,
+and about 2 seconds after an allocator turned up on a bus where it had been waiting. It takes a node-ID from whichever node answers first: nothing in it expects a
+particular allocator.</p>
+<p>This is the plug-and-play of Cyphal v1 for classic CAN: <code>uavcan.pnp.NodeIDAllocationData.1.0</code>,
+on subject 8166. A request has room for 48 bits of identity, not the whole unique ID, so the board
+asks with a <strong>pseudo-ID</strong>: the low 48 bits of the CRC-64/WE of its <a href="#the-unique-id">unique ID</a>.
+<code>cyphal</code> shows it in hex and in decimal; allocators show one or the other (<code>cyphal_service</code>'s
+<code>pnp-list</code>, decimal). It is fixed by the unique ID, so it doesn't change either. Cyphal's own tools
+send these requests without the CAN controller's automatic retransmission, so that two boards
+whose requests happen to share a CAN ID (one chance in 128) collide once rather than over and over;
+the board's CAN driver can't do that for some frames and not others, so its requests are retried
+until acknowledged, like every other frame it sends.</p>
+<p><strong>Fixed</strong>, for a bus with no allocator:</p>
+<div class="highlight"><pre><span></span><code>cyphal id 52
+cyphal id auto
+</code></pre></div>
+<p><code>cyphal id auto</code> goes back to plug-and-play. Either takes effect when the node next starts:
+<code>cyphal restart</code>, or a restart of the board. Node-IDs 126 and 127 are by convention left for
+diagnostic tools.</p>
+<h3 id="a-node-id-that-is-already-taken">A node-ID that is already taken<a class="headerlink" href="#a-node-id-that-is-already-taken" title="Permanent link">&para;</a></h3>
+<p>Two nodes with one node-ID corrupt each other's transfers, so the board watches for it: a frame
+on the bus that carries the board's own node-ID can only have come from another node.</p>
+<ul>
+<li><strong>With a fixed node-ID</strong>, the node listens for 2 seconds before it sends anything. If it hears
+  its node-ID in that time, it doesn't start.</li>
+<li><strong>With an allocated node-ID</strong>, the node listens from its start, all the while it asks, and
+  doesn't take up the node-ID it is given until it has listened for at least a second, the longest
+  a node may go between heartbeats, so that a node already using it has been heard. If the node-ID
+  has been heard on the bus since the start, and in the last 3 seconds (the time after which a node
+  that has gone quiet counts as gone), it doesn't start, and sends nothing as that node-ID. An
+  allocator whose records were lost could hand out a node-ID that way.</li>
+<li><strong>Once running</strong>, with a fixed or an allocated node-ID, hearing its own node-ID stops it at
+  once. It sends nothing more, not even a heartbeat. (A frame it had already handed to the CAN
+  controller still goes; the node hands over one at a time, so that is one frame at most.)</li>
+</ul>
+<p>Listening or stopped, the board stays on the bus as an ordinary CAN controller: it acknowledges
+the other nodes' frames, as every node on a bus must, and only its own sending stops.</p>
+<p>Either way, the board logs a warning on the console:</p>
+<div class="highlight"><pre><span></span><code>W (5123) cyphal: node-ID 52 is in use by another node; Cyphal stopped
+</code></pre></div>
+<p>and <code>cyphal</code> shows why it stopped. The rest of the board is unaffected. The node stays stopped
+until it's given another node-ID or told to start again (<code>cyphal restart</code>), or the board
+restarts: it doesn't try again by itself, and a fixed node-ID never falls back to plug-and-play.
+An allocated one isn't asked for again either: the allocator would give the same node-ID.
+While stopped it still listens, so <code>cyphal</code> goes on counting the bus's traffic.</p>
+<p>The board can only notice a node that is on the bus and sending. An allocator may have set a
+node-ID aside for a node that isn't there at the moment: the board can't know that, and a fixed
+node-ID that clashes with it runs until the other node turns up.</p>
+<h2 id="what-it-reports">What it reports<a class="headerlink" href="#what-it-reports" title="Permanent link">&para;</a></h2>
+<p><strong>Heartbeat</strong>, once a second: the time since the node started, in seconds, with its mode
+operational and its health nominal, or advisory while the holo can't move
+(<a href="../../reference/cyphal/#health">health</a>). It keeps time while the board is busy: the longest gap measured
+on the bench was 1.02 seconds, during a firmware update over Wi-Fi, and 1.01 seconds while a clip
+played with the LED ring running. Other nodes count a node as gone after 3 seconds without one.</p>
+<p><strong><code>GetInfo</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The node's name: <code>r2.dome.holo.front</code> unless changed</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>16 bytes that identify this board, below</td>
+</tr>
+<tr>
+<td><code>software_version</code></td>
+<td>The release's major and minor version (a pre-release such as <code>v1.2.0-rc1</code> counts); 0.0 for a build that isn't a release</td>
+</tr>
+<tr>
+<td><code>software_vcs_revision_id</code></td>
+<td>The commit a build between releases was made from: the short hash in its version (<code>v1.1.0-2-gd9593bd</code> gives <code>0xd9593bd</code>). 0 in a release, whose version says which it is</td>
+</tr>
+<tr>
+<td><code>hardware_version</code></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>protocol_version</code></td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-name">The name<a class="headerlink" href="#the-name" title="Permanent link">&para;</a></h3>
+<p>The name says what the node is. The default, <code>r2.dome.holo.front</code>, is for the front
+holoprojector of an R2 dome. A dome's other holos run the same firmware with another name:</p>
+<div class="highlight"><pre><span></span><code>cyphal name r2.dome.holo.top
+cyphal name --reset
+</code></pre></div>
+<p>A controller can then find every holo by the start of its name, <code>r2.dome.holo.</code>, and tell them
+apart by the end, with no table of node-IDs. Swapping the dots for slashes gives a name that
+works in ROS: <code>/r2/dome/holo/front</code>.</p>
+<p>A name is 1 to 50 characters: lower-case letters, digits and <code>_</code>, in parts joined by <code>.</code>. A part
+can't be empty or start with a digit. Anything else is refused with the reason, and the name stays
+as it was:</p>
+<div class="highlight"><pre><span></span><code>cyphal: not a name: a part can't start with a digit: `1holo`
+</code></pre></div>
+<p>The new name is reported when the node next starts.</p>
+<h3 id="the-unique-id">The unique ID<a class="headerlink" href="#the-unique-id" title="Permanent link">&para;</a></h3>
+<p>The allocator recognises a board by its unique ID, so it has to be the same after a firmware
+update, and after the board's settings are wiped. It is built from the chip's factory MAC
+address, which is burnt in and never changes:</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–7</td>
+<td><code>68 6f 6c 6f 70 6c 61 79</code>: the letters <code>holoplay</code>, the same on every board</td>
+</tr>
+<tr>
+<td>8–9</td>
+<td><code>00 00</code></td>
+</tr>
+<tr>
+<td>10–15</td>
+<td>The chip's base MAC address. Its last two bytes are the <code>xxxx</code> of the board's <code>holo-xxxx</code> name</td>
+</tr>
+</tbody>
+</table>
+<p>Replacing a board therefore changes the unique ID, and the new board gets a node-ID of its own
+from the allocator. To give it the old board's place on the bus, give it the old board's node-ID
+as a fixed one, or change the allocator's record.</p>
+<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cyphal</code></td>
+<td>The node's state, its node-ID, name, unique ID and plug-and-play pseudo-ID, the bus's state, and the counters</td>
+</tr>
+<tr>
+<td><code>cyphal id &lt;0-127&gt;\|auto</code></td>
+<td>A fixed node-ID, or plug-and-play. From the node's next start</td>
+</tr>
+<tr>
+<td><code>cyphal name &lt;name&gt;\|--reset</code></td>
+<td>The name <code>GetInfo</code> reports. From the node's next start</td>
+</tr>
+<tr>
+<td><code>cyphal bitrate &lt;125k\|250k\|500k\|1m&gt;</code></td>
+<td>The bus's bitrate. From the node's next start</td>
+</tr>
+<tr>
+<td><code>cyphal restart</code></td>
+<td>Stop the node and start it again, with the settings as they now are</td>
+</tr>
+<tr>
+<td><code>cyphal reset</code></td>
+<td>Back to the firmware's defaults: plug-and-play, the default name, 1 Mbit/s, every port's default ID</td>
+</tr>
+<tr>
+<td><code>cyphal register [&lt;name&gt; [&lt;value&gt;…]]</code></td>
+<td>The same settings as <a href="#settings-as-registers">Cyphal registers</a>, with the holo's port numbers: all of them, one, or one written</td>
+</tr>
+</tbody>
+</table>
+<p>The settings are saved, and they are part of a <a href="../backup/">backup</a>: the node-ID setting, the name,
+the bitrate and the port numbers (NVS namespace <code>cyphal</code>: <code>node_id</code>, 255 for plug-and-play;
+<code>name</code>; <code>bitrate</code>; and one for each port, <code>pub.status</code> to <code>srv.media_info</code>). A replacement board
+restored from a backup takes the old one's name and, if it was fixed, its node-ID. <code>cyphal</code> shows
+a setting changed since the node started on a line of its own, until <code>cyphal restart</code>.</p>
+<p>The pins are the host link's: <code>link pins</code> changes them.</p>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>cyphal: node 52 (fixed), r2.dome.holo.front, 1 Mbit/s on GPIO21 (TX), GPIO33 (RX)
+  unique id 686f6c6f706c61790000e4b0638c2db0, pseudo-ID 8e8b473a6a76 (156728846609014)
+  bus: error-active, tx errors 0, rx errors 0, bus-off 0 times
+  transfers: sent 57, received 29; frames: sent 385, received 143; dropped 0
+  up 60 s; frames given to the controller 385, not sent 0, waiting 0; not read (queue full) 0; send queue at most 31 of 160 frames
+  memory: libcanard heap 72 of 32768 bytes (1932 at most), stack 1744 bytes never used; internal heap 85327 free, 47236 lowest
+  services: registers read 25, written 1, refused 0, listed 26; commands 1, bad 0; busy 0; port lists 6
+  application: requests 12, messages 250; health nominal
+  published: status 70 (0 replaced), event 6 (0 refused, full), axes 60 (0 replaced)
+  worker: 0 of 4 job slots held; its stack 2852 of 4608 bytes never used; the second worker 0 of 2, its stack 2724 of 7680 never used
+</code></pre></div>
+<p>The first line starts with the node's state:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>off</code></td>
+<td>The host link isn't running in CAN mode: <code>link mode can</code>, then restart</td>
+</tr>
+<tr>
+<td><code>waiting for a node-ID</code></td>
+<td>Asking the bus for one by plug-and-play, and no allocator has answered yet; or one has, and the node is still in the second it <a href="#a-node-id-that-is-already-taken">listens</a> before taking it up</td>
+</tr>
+<tr>
+<td><code>listening, before going online as node 52 (fixed)</code></td>
+<td>The 2 seconds before a node with a fixed node-ID starts</td>
+</tr>
+<tr>
+<td><code>node 52 (allocated)</code> or <code>(fixed)</code></td>
+<td>Running</td>
+</tr>
+<tr>
+<td><code>stopped: node-ID 52 is in use by another node</code></td>
+<td><a href="#a-node-id-that-is-already-taken">Stopped</a>, until told to start again</td>
+</tr>
+<tr>
+<td><code>not started on GPIO21 and GPIO33: …</code></td>
+<td>The CAN controller didn't start at the board's start (out of memory, say): the host link then holds no pins (<code>link</code> says <code>can didn't start</code>), and only a restart of the board tries again. Or a <code>cyphal restart</code> failed: the controller didn't start again, or <code>would not stop</code>, in which case the node is stopped and the controller still runs. <code>cyphal restart</code> tries again</td>
+</tr>
+</tbody>
+</table>
+<p>The bus's state is CAN's own, read from the two error counters beside it (the larger of them):</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error-active</code></td>
+<td>Normal: both counters under 96</td>
+</tr>
+<tr>
+<td><code>error-warning</code></td>
+<td>A counter at 96 or more: errors lately, not yet enough to change how the controller behaves</td>
+</tr>
+<tr>
+<td><code>error-passive</code></td>
+<td>A counter at 128 or more: many errors lately. A board alone on the bus sits here, with <code>tx errors 128</code>, since nobody acknowledges its frames</td>
+</tr>
+<tr>
+<td><code>bus-off</code></td>
+<td>So many transmit errors that the controller has taken itself off the bus. The node <a href="#bus-off">brings it back</a> by itself, and counts how often</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bus-off">Bus-off<a class="headerlink" href="#bus-off" title="Permanent link">&para;</a></h3>
+<p>A controller goes bus-off when its frames keep failing in a way that is its own fault: it sends a
+bit and doesn't see that bit on the bus. On a working bus that is rare, and the node brings the
+controller back within a second, with a warning in the board's log:</p>
+<div class="highlight"><pre><span></span><code>W (4663) cyphal: bus-off (1 times since the start): recovering
+</code></pre></div>
+<p>When the board can't see its own bits at all (the transceiver's S pin high, or its VIO, RXD or TXD
+not connected: <a href="../../connect/host-can/#a-first-test">what to check</a>), every frame it sends takes it
+bus-off again within a moment of each recovery. So when a bus-off comes less than a minute after
+the recovery before it, the node waits before recovering: 1 s, then 2, 4, 8 and 16 s, and 30 s
+from then on, until the bus has stayed up for a minute. The log says so at the 2nd bus-off in a
+row, the 4th, the 8th, and so on, ever further apart:</p>
+<div class="highlight"><pre><span></span><code>W (5663) cyphal: bus-off again, 2 times in a row (2 since the start): recovering in 1 s; logged again at 4 in a row
+W (10693) cyphal: bus-off again, 4 times in a row (4 since the start): recovering in 4 s; logged again at 8 in a row
+W (72883) cyphal: bus-off again, 8 times in a row (8 since the start): recovering in 30 s; logged again at 16 in a row
+</code></pre></div>
+<p>and <code>cyphal</code> shows the wait:</p>
+<div class="highlight"><pre><span></span><code>  bus: bus-off, tx errors 128, rx errors 0, bus-off 7 times (back to back: recovering in 21 s)
+  transfers: sent 7, received 0; frames: sent 0, received 0; dropped 41
+  up 50 s; frames given to the controller 7, not sent 6, waiting 1; not read (queue full) 0
+</code></pre></div>
+<p>Each bus-off costs the frame that was on the wire (<code>not sent</code>); the heartbeats due meanwhile expire
+(<code>dropped</code>, about one a second). The rest of the board runs as usual.</p>
+<h2 id="the-holo-on-cyphal">The holo on Cyphal<a class="headerlink" href="#the-holo-on-cyphal" title="Permanent link">&para;</a></h2>
+<p>A controller on the bus, the dome panel or an app on a Linux machine, can do with this holo what
+the panel does with a holo of its own: every motion, the light, direct moves of the axes, the
+holo's state, and letting go of the servos. It also reaches most of the board's own features:
+scenes, the screen, the LED ring, the board's events, and the lists of scenes and files. And the
+node is managed the standard Cyphal way, with registers and commands, by any Cyphal tool, the holo's
+calibration among them. The <a href="../../reference/cyphal/">Cyphal interface</a> reference has every type,
+port and register.</p>
+<p>The holo's messages and services are Cyphal data types of their own, <code>r2.holo.*</code>, kept in the
+<a href="https://github.com/daveismith/r2_cyphal_dsdl">r2_cyphal_dsdl</a> repository, which a controller
+generates its code from. Everything else (the heartbeat, <code>GetInfo</code>, registers, restart) uses
+Cyphal's standard types.</p>
+<h3 id="what-a-controller-can-do">What a controller can do<a class="headerlink" href="#what-a-controller-can-do" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>It</th>
+<th>Default port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Know what the holo is doing</td>
+<td>Subscribes to <code>r2.holo.Status</code></td>
+<td>subject 2300</td>
+</tr>
+<tr>
+<td>Hear what happens: clips and scenes starting and ending, touches</td>
+<td>Subscribes to <code>r2.holo.Event</code></td>
+<td>subject 2301</td>
+</tr>
+<tr>
+<td>Know where the axes are</td>
+<td>Subscribes to <code>r2.holo.Axes</code></td>
+<td>subject 2302</td>
+</tr>
+<tr>
+<td>Move the axes directly</td>
+<td>Publishes <code>r2.holo.Axes</code>, a stream of setpoints</td>
+<td>subject 2303</td>
+</tr>
+<tr>
+<td>Start a motion</td>
+<td>Calls <code>r2.holo.Motion</code></td>
+<td>service 100</td>
+</tr>
+<tr>
+<td>Set the holo's light</td>
+<td>Calls <code>r2.holo.Light</code></td>
+<td>service 101</td>
+</tr>
+<tr>
+<td>Apply or end a scene</td>
+<td>Calls <code>r2.holo.Scene</code></td>
+<td>service 102</td>
+</tr>
+<tr>
+<td>Show a clip, an image or a colour, or nothing; set the backlight</td>
+<td>Calls <code>r2.holo.Screen</code></td>
+<td>service 103</td>
+</tr>
+<tr>
+<td>Set the LED ring</td>
+<td>Calls <code>r2.holo.Ring</code></td>
+<td>service 104</td>
+</tr>
+<tr>
+<td>List the saved scenes</td>
+<td>Calls <code>r2.holo.ListScenes</code></td>
+<td>service 105</td>
+</tr>
+<tr>
+<td>Ask what a clip or an image is</td>
+<td>Calls <code>r2.holo.MediaInfo</code></td>
+<td>service 106</td>
+</tr>
+<tr>
+<td>List the files, and their sizes</td>
+<td>Calls <code>uavcan.file.List</code> and <code>uavcan.file.GetInfo</code></td>
+<td>services 406, 405</td>
+</tr>
+<tr>
+<td>Change a setting, a port's number, the holo's calibration</td>
+<td>Calls <code>uavcan.register.Access</code></td>
+<td>service 384</td>
+</tr>
+<tr>
+<td>Restart the board, reset it, find it</td>
+<td>Calls <code>uavcan.node.ExecuteCommand</code></td>
+<td>service 435</td>
+</tr>
+</tbody>
+</table>
+<p>Each service does what the same request over the <a href="../../reference/http-api/">HTTP API</a> or the
+<a href="../host-link/">host link</a> does, through the same code, and refuses it for the same reasons:
+the answer carries the host link's status code (ok, bad request, not found, not playable, not
+ready, busy, failed) and the message in words, such as <code>holo: refused, uncalibrated (tilt)</code>.</p>
+<h3 id="moving-the-holo">Moving the holo<a class="headerlink" href="#moving-the-holo" title="Permanent link">&para;</a></h3>
+<p><code>r2.holo.Motion</code> starts any of the holo's motions, with every parameter the console's
+<a href="../holo/#motions"><code>holo</code></a> takes: center, move, nudge, twitch, wag, nod, scan, circle, stop, and
+off, which stops, lets both servos go limp and turns the light (the ring) off. A parameter left at
+0 takes the motion's default, as on the console. It runs the HTTP API's own <code>POST /holo/motion</code>, so
+a motion out of range is refused in the same words. A twitch or a scan takes a time limit, but a
+scan does not stop by it today, here or on the console or the HTTP API: a fault in the holo engine
+the board shares with the dome panel. Stop a scan with <code>stop</code> (or another motion) instead.</p>
+<p>For a direct move, a controller streams setpoints instead: <code>r2.holo.Axes</code> messages with both
+axes in hundredths of a percent of their travel each side of the centre (−10000 to 10000). Each
+setpoint goes to the servos at once, with no easing, and stops any motion running first; the
+latest wins. This is what a joystick or a ROS joint command needs. The holo publishes where it
+has put the axes on the same scale, ten times a second while it moves and once a second at rest.
+On the bench, a 50-a-second stream reached the board whole, each setpoint at the servos at once,
+and stopped a twitch that was running.</p>
+<p>A subject belongs to the whole bus, so two holos listening for setpoints on the same subject
+move together. Give a second holo its own setpoint subject by its register,
+<code>uavcan.sub.setpoint.id</code>.</p>
+<h3 id="the-light-is-the-led-ring">The light is the LED ring<a class="headerlink" href="#the-light-is-the-led-ring" title="Permanent link">&para;</a></h3>
+<p>A dome panel's own holos have a single-colour light: off, on, pulse, flicker and blink, at a
+level, each for good or for a time, after which the light goes back to what it was doing; and
+<code>leia</code>, the message from Leia, a flicker at full with the holo turned to the centre. On this
+board <code>r2.holo.Light</code> does all of that on the LED ring: <code>on</code> lights it steady, and the others are
+ring modes of the same names. The ring keeps its colour unless the request gives one.</p>
+<p>The level is a share of the ring's brightness, not a brightness of its own: the light at 100 is the
+ring at the brightness it is set to (<code>leds bright</code>, or the board's settings), so a controller can't
+light a ring powered from the board past its limit. The ring has pulse and blink, and timed modes,
+for this; the console's <a href="../leds/#the-holos-light"><code>leds</code></a> and the HTTP API have them too. The
+console's <code>holo led</code> and <code>holo leia</code> belong to the holo engine shared with the panel, and still do
+nothing on this board.</p>
+<h3 id="knowing-what-it-is-doing">Knowing what it is doing<a class="headerlink" href="#knowing-what-it-is-doing" title="Permanent link">&para;</a></h3>
+<p><code>r2.holo.Status</code> is one message with everything: the holo's motion (ready or why not, what runs,
+for how long, why the last one stopped early, the last motion asked for), the ring (including a
+timed mode and what it goes back to), the screen (what shows, a clip's progress, the backlight)
+and the scene running to its end. It goes out within a quarter of a second of a change, and once
+a second whatever changes.</p>
+<p><code>r2.holo.Event</code> carries the board's happenings, the same ones as its
+<a href="../../reference/http-api/#events">JSON events</a>: a clip or a scene starting or ending, with its
+path or name, and a touch on the screen while touch reporting is on. Each is numbered with the
+board's sequence number, the one the web app and the host link see. There is no catching up on
+Cyphal: a controller that sees a number skipped has missed something, and reads the next <code>Status</code>
+for how things are now.</p>
+<h3 id="scenes-the-screen-and-the-ring">Scenes, the screen and the ring<a class="headerlink" href="#scenes-the-screen-and-the-ring" title="Permanent link">&para;</a></h3>
+<p><code>r2.holo.Scene</code> applies a saved scene by its slot or its name, or ends the one running to its end;
+<code>r2.holo.Screen</code> shows a clip, an image, a colour, the crosshair or nothing, and sets the
+backlight; <code>r2.holo.Ring</code> sets the LED ring's mode, colour, loop, period and brightness. Each runs the
+HTTP API's own code, so a missing file is refused as <code>not found</code> and one the screen can't show as
+<code>not playable</code>, in the same words. Showing a still decodes it, which takes up to a few hundred
+milliseconds: Scene and Screen requests are carried out one at a time by a task of their own, so
+the holo's setpoints and the board's <code>Status</code> never wait for them, and a controller waits for each
+response before it counts on the next request being done after it. The scenes themselves are made
+in the web app or with the HTTP API.</p>
+<h3 id="the-lists">The lists<a class="headerlink" href="#the-lists" title="Permanent link">&para;</a></h3>
+<p><code>r2.holo.ListScenes</code> gives the saved scenes one a call, by index, with their slots, in the order
+<code>GET /api/v1/scenes</code> has them. The standard <code>uavcan.file.List</code> and <code>uavcan.file.GetInfo</code> give the
+files on the board, as <code>fs ls</code> sees them: a directory's entries one a call, by index, in order of
+their names (a directory's with <code>/</code> after it), and each one's size and when it was last written.
+<code>r2.holo.MediaInfo</code> gives a clip's or an image's details from its header (its kind, size, frames,
+rate and length) and whether the screen can show it, and why not, as <code>GET /api/v1/media/info</code> does.
+All of them only read: files and scenes are made and changed over Wi-Fi. While the board is busy
+with earlier requests, <code>uavcan.file.List</code> isn't answered at all (its empty name would end the list),
+so a client asks again after its timeout. The <a href="../../reference/cyphal/#the-files">reference</a> has the
+details and the times on the bench.</p>
+<h3 id="settings-as-registers">Settings as registers<a class="headerlink" href="#settings-as-registers" title="Permanent link">&para;</a></h3>
+<p>The node's settings are Cyphal registers, which any Cyphal tool lists, reads and writes:</p>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>The setting</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uavcan.node.id</code></td>
+<td>The node-ID, 0–127; 65535 for plug-and-play (<code>cyphal id</code>)</td>
+<td>65535</td>
+</tr>
+<tr>
+<td><code>r2.node.name</code></td>
+<td>The name <code>GetInfo</code> reports (<code>cyphal name</code>)</td>
+<td><code>r2.dome.holo.front</code></td>
+</tr>
+<tr>
+<td><code>uavcan.can.bitrate</code></td>
+<td>The bitrate (<code>cyphal bitrate</code>)</td>
+<td>1000000</td>
+</tr>
+<tr>
+<td><code>uavcan.pub.status.id</code>, … <code>uavcan.srv.ring.id</code>, …</td>
+<td>Each port's number; 65535 turns the port off</td>
+<td>The defaults above</td>
+</tr>
+<tr>
+<td><code>r2.holo.horizontal.endpoints_us</code>, <code>r2.holo.vertical.endpoints_us</code></td>
+<td>Each axis's closed and open ends in µs (<code>holo endpoints</code>); <code>0 0</code> clears them</td>
+<td>The default range, not saved</td>
+</tr>
+<tr>
+<td><code>r2.holo.horizontal.release</code>, <code>…vertical.release</code>, <code>…settle_ms</code></td>
+<td>Each servo's drive policy (the web app's, <code>PUT /api/v1/servos/policy</code>)</td>
+<td>Hold everywhere, 100 ms</td>
+</tr>
+<tr>
+<td><code>r2.touch.reporting</code></td>
+<td>Touch events on or off, saved: the board's <code>touch</code> setting (<code>settings touch</code>; <code>touch on</code> and <code>touch off</code> don't save)</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>They are the same saved settings the <code>cyphal</code> commands change, and the console reads and writes
+the registers by name too:</p>
+<div class="highlight"><pre><span></span><code>cyphal register
+cyphal register uavcan.sub.setpoint.id
+cyphal register uavcan.sub.setpoint.id 2313
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>uavcan.sub.setpoint.id          2313                   natural16[1], mutable, persistent; 2303 until the node's next start
+</code></pre></div>
+<p>A change takes effect when the node next starts (<code>cyphal restart</code>). A value the board can't take
+is refused with the reason, and the register keeps its value:</p>
+<div class="highlight"><pre><span></span><code>cyphal: uavcan.sub.setpoint.id not written: a subject-ID is 0 to 8191, or 65535 to turn the port off
+</code></pre></div>
+<p>A number another port already has is refused as well, with the port that has it: the subjects,
+published or subscribed, are one set and the services another, and the node's own standard ports
+count (<a href="../../reference/cyphal/#port-numbers-in-use">the rule</a>). To swap two ports' numbers, move one
+to a free number, or to 65535, first.</p>
+<p>Over Cyphal the response says the same by carrying the old value.</p>
+<p>The holo's calibration registers take effect at once, and are the servos' own saved values, the
+ones <code>holo endpoints</code>, the web app's calibration and <code>PUT /api/v1/servos/policy</code> change: a change
+either way shows the other way, at once. Writing <code>0 0</code> to an axis's endpoints clears its drive
+policy too, as <code>holo endpoints &lt;axis&gt; clear</code> does. Touch reporting is one of the board's settings
+(<code>settings touch</code>, <code>touch.reporting</code> in <code>/api/v1/settings</code>): saved, applied at once and at every
+start; <code>touch on</code> and <code>touch off</code> change it until the next start, and the register reads what is in
+effect.</p>
+<p>The port numbers are saved and go into a <a href="../backup/">backup</a> with the rest of the node's
+settings. A second holo restored from the same backup needs its own node-ID and its own setpoint
+subject.</p>
+<h3 id="restart-factory-reset-identify">Restart, factory reset, identify<a class="headerlink" href="#restart-factory-reset-identify" title="Permanent link">&para;</a></h3>
+<p><code>uavcan.node.ExecuteCommand</code>, the standard command service:</p>
+<ul>
+<li><strong>restart</strong> restarts the board, a second after it answers;</li>
+<li><strong>factory reset</strong> puts the node's registers and the board's settings (touch reporting among
+  them) back to their defaults and restarts, keeping the scenes, the files, the servos' calibration and drive
+  policy, the network settings and the host link's mode (so the node comes back on the bus, asking
+  for a node-ID by plug-and-play);</li>
+<li><strong>identify</strong> blinks the ring white and shows the crosshair for 5 seconds, to tell which board
+  on the bus is which, then puts both back. It runs as a short scene called <code>identify</code>, so the web
+  app shows it, and it ends a scene that was running.</li>
+</ul>
+<p>Every other command, power off and emergency stop among them, is refused as a bad command. The
+board's log says which node asked.</p>
+<h3 id="from-a-computer">From a computer<a class="headerlink" href="#from-a-computer" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/OpenCyphal/yakut">Yakut</a> speaks all of this, given the standard types and
+<code>r2_cyphal_dsdl</code> on its <code>CYPHAL_PATH</code>: the folders that hold <code>uavcan</code> and <code>r2</code>. With the board at
+node-ID 52, it would read a register, start a wag, and restart the board:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">CYPHAL_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/public_regulated_data_types:</span><span class="nv">$HOME</span><span class="s2">/r2_cyphal_dsdl"</span>
+yakut<span class="w"> </span>register-access<span class="w"> </span><span class="m">52</span><span class="w"> </span>uavcan.srv.motion.id
+yakut<span class="w"> </span>call<span class="w"> </span><span class="m">52</span><span class="w"> </span>motion<span class="w"> </span><span class="s1">'{motion: {kind: 4, count: 3}}'</span>
+yakut<span class="w"> </span>execute-command<span class="w"> </span><span class="m">52</span><span class="w"> </span>restart
+</code></pre></div>
+<p>On macOS a gs_usb adapter (a CANable, candleLight) needs a workaround first: python-can, which
+Yakut uses, asks the system to detach a kernel driver, and macOS refuses without root. This
+repository's <code>tools/yakut_can.py</code> runs Yakut with it, and with the adapter opened and closed only
+while the board is quiet, which a candleLight needs; it sets the transport and <code>CYPHAL_PATH</code> from
+the repository's own copies of the types, and wants the board on a fixed node-ID:</p>
+<div class="highlight"><pre><span></span><code>tools/yakut_can.py<span class="w"> </span>register-list<span class="w"> </span><span class="m">52</span>
+tools/yakut_can.py<span class="w"> </span>register-access<span class="w"> </span><span class="m">52</span><span class="w"> </span>uavcan.srv.motion.id
+tools/yakut_can.py<span class="w"> </span>register-access<span class="w"> </span><span class="m">52</span><span class="w"> </span>uavcan.pub.status.id<span class="w"> </span><span class="m">2310</span>
+</code></pre></div>
+<p>It refuses <code>execute-command</code> (which newer versions of the <code>click</code> library name <code>execute</code>), and a
+<code>call</code> to <code>uavcan.node.ExecuteCommand</code>: on the bench, with the adapter's earlier firmware (a
+canable.io build of candleLight, until 2026-11-21), the candleLight now and then stopped passing
+frames to the computer during a Yakut session, every time a command was sent and sometimes
+otherwise, and only the adapter's own bootloader brought it back. Its firmware has since been
+replaced by a build of candleLight's current main branch, on which Yakut hasn't been tried; the
+refusal stays until it has. The repository's hardware tests send the commands instead. It also
+refuses what would leave the board never quiet when the adapter has to close (a write of 65535,
+plug-and-play, to <code>uavcan.node.id</code>: use <code>cyphal id auto</code> on the console), <code>register-batch</code>, and a
+<code>--bitrate</code> other than the board's.</p>
+<h3 id="what-stays-off-cyphal">What stays off Cyphal<a class="headerlink" href="#what-stays-off-cyphal" title="Permanent link">&para;</a></h3>
+<p>Uploading clips and images, the network and the web app's settings, passwords, the configuration
+backup and firmware updates stay on Wi-Fi and the USB console. So do saving and editing scenes:
+Cyphal applies a saved one. The <a href="../../reference/cyphal/#not-on-cyphal">reference</a> has the whole
+list.</p>
+<p><code>transfers</code> counts what was sent, whole (heartbeats, port lists, responses and plug-and-play
+requests) and what was received (requests and plug-and-play messages); <code>frames</code> counts
+what the controller sent and had acknowledged, and what it received. <code>dropped</code> counts transfers
+the board gave up on because the bus didn't take them in time (a second, a heartbeat's period), or
+that it couldn't queue or put together at all.
+It rises while the board is alone on the bus, about once a second as each heartbeat expires
+(a little less while it waits for a node-ID: each request expires in turn, and the next isn't
+queued until it has), and shouldn't otherwise. The frame the controller was retrying then goes out when another node turns up, a
+little late.</p>
+<p>The next two lines are for when something seems wrong: how long the node has run, frames it
+handed to the controller that were never sent (bus-off, or a restart of the node), frames that
+arrived faster than they could be read, the most frames its transmit queue has held since the start
+(of the 160 it can), and the memory it uses. Its libcanard heap is 32 KB of PSRAM, reserved at its
+first start; a port list waiting to go takes about 1.8 KB of it. The internal RAM it takes is its
+task's 3 KB stack while it runs, the worker's 4.5 KB stack (the task that writes registers and reads
+the holo's, carries out the holo's Motion, Light, Ring and ListScenes requests and its setpoints, and
+builds what the holo publishes, so that the node's own never waits) from its first start on, the
+second worker's 7.5 KB stack (the task that carries out Scene, Screen and MediaInfo requests, the file
+services and identify, which may decode an image, read a file whole or wait for the storage volume;
+the host link's own task, which runs the same routes on 10 KB, doesn't run while the node has its pins), and the CAN
+driver's queues (about 8 KB, kept once the controller has run, the same as for <code>can</code>). The holo's
+mailboxes and the worker's copy of Status are in PSRAM.</p>
+<p><code>services</code> counts the register and command requests, the ones refused, and those answered busy
+because the worker already held four, or the second worker two, or left unanswered for that reason
+(a read of one of the holo's servo registers, a <code>uavcan.file.List</code>: their types can't say busy, and
+the client asks again); <code>worker</code> shows how many each holds now. <code>application</code> counts the holo's own: requests to its services handed to the workers and
+setpoints received, and gives the health the heartbeat reports. <code>published</code> counts each message the
+holo publishes, Status, Event and Axes, that was queued for the bus, and in brackets, for Status and
+Axes, those a newer one replaced before they went (none, on a quiet bus), and for Event, those its
+full queue refused (each offer refused: the Event is offered again a moment later, and the happenings
+after it are read from the board's record once it has gone). A message waits in its mailbox until the
+transmit queue has room for the whole of it; one queued that then waited there past its second is
+counted with the transfers dropped.</p>
+<h2 id="testing-the-wiring-raw-frames">Testing the wiring: raw frames<a class="headerlink" href="#testing-the-wiring-raw-frames" title="Permanent link">&para;</a></h2>
+<p>The <code>can</code> command works below Cyphal: plain CAN frames, for checking a transceiver and a bus. It
+uses the same pins and the same controller, so it runs only while the Cyphal node is off
+(<code>link mode off</code>), and the node won't start while it's running. While the node holds the
+controller, <code>can</code> alone still reports the bus (its first line ends <code>for the Cyphal node</code>), and
+every <code>can</code> sub-command refuses:</p>
+<div class="highlight"><pre><span></span><code>can: the controller is in use by the Cyphal node: `can` only reports while it is
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>can</code></td>
+<td>Whether it's running, the bus's state and error counters, and frames sent and received</td>
+</tr>
+<tr>
+<td><code>can start [-b &lt;bitrate&gt;] [--listen\|--selftest]</code></td>
+<td>Start the controller, at 1 Mbit/s unless told otherwise. <code>--listen</code> receives without sending or acknowledging. <code>--selftest</code> receives its own frames and needs no acknowledgement</td>
+</tr>
+<tr>
+<td><code>can stop</code></td>
+<td>Stop, and release the pins as floating inputs. <code>dump</code> and <code>echo</code> go off, so the next <code>can start</code> is quiet</td>
+</tr>
+<tr>
+<td><code>can send &lt;id&gt;#&lt;hex&gt;</code></td>
+<td>Send one frame. An ID of up to three hex digits is an 11-bit one; eight digits, a 29-bit one. Up to 8 data bytes</td>
+</tr>
+<tr>
+<td><code>can dump [on\|off]</code></td>
+<td>Print every frame received, until turned off (<code>on</code> if neither is given)</td>
+</tr>
+<tr>
+<td><code>can echo [on\|off]</code></td>
+<td>Send every frame received straight back, with 1 added to its ID</td>
+</tr>
+<tr>
+<td><code>can recover</code></td>
+<td>Bring the controller back from bus-off</td>
+</tr>
+</tbody>
+</table>
+<p><strong>With no second node</strong>, a self-test shows that the controller, the two pins and the transceiver
+work:</p>
+<div class="highlight"><pre><span></span><code>can start --selftest
+can dump on
+can send 123#DEADBEEF
+</code></pre></div>
+<p>The frame comes back:</p>
+<div class="highlight"><pre><span></span><code>can: 123 [4] DE AD BE EF
+</code></pre></div>
+<p><code>can stop</code> ends the self-test. A board that can't see its own bits on the bus fails it: the
+frame never comes back, and the controller goes bus-off at once (<code>can</code> reads <code>bus-off</code>, <code>bus-off 1
+times</code>, <code>waiting to send 1</code>). The transceiver's S pin high (silent), or its VIO, RXD or TXD not
+connected, does that.</p>
+<p><strong>With an adapter on the bus</strong>, <code>can start</code> and <code>can dump on</code> show what it sends, and
+<code>can send 1ABCDEF0#0102</code> should arrive there. A frame that is sent but never acknowledged leaves
+<code>tx errors</code> climbing: <a href="../../connect/host-can/#a-first-test">a first test</a> lists what to check.</p>
+<p><code>can</code> alone reports:</p>
+<div class="highlight"><pre><span></span><code>can: running at 1 Mbit/s on GPIO21 (TX), GPIO33 (RX), normal
+  bus: error-active, tx errors 0, rx errors 0, bus errors 0, bus-off 0 times
+  frames: sent 4, received 1000; send failed 0, receive dropped 0 (queue held 5 of 256 at most), waiting to send 0
+  dump off, echo off; internal heap 107259 bytes free, 69388 lowest
+</code></pre></div>
+<p><code>bus errors</code> counts every error the controller has seen on the bus since <code>can start</code>, not
+counting lost arbitration: thousands a second while nobody acknowledges, since each retry of the
+frame is one. <code>send failed</code> counts frames that never made it: the one on the wire when the
+controller went bus-off, and any still waiting at <code>can stop</code>. While the controller is bus-off,
+<code>can send</code> refuses (<code>can: bus-off: `can recover` first</code>); frames already waiting behind the bus-off
+go out after <code>can recover</code>, which brings the controller back once the bus has been idle for 128
+periods of 11 bits. Unlike the node, <code>can</code> never recovers by itself.
+<code>receive dropped</code> counts frames that arrived faster than the board could take them, which <code>can
+dump</code> causes on a busy bus: printing is slower than CAN. The queue between the controller and
+the board's reader holds 256 frames, enough to ride out a flash write on a bus full of 8-byte
+frames; <code>queue held</code> says how full it has been since <code>can start</code>. With <code>--listen</code>, the bus
+always reads <code>error-passive</code> with <code>rx errors 128</code>: that keeps the controller from ever sending
+an error flag.
+While <code>can</code> runs, <code>gpio</code> refuses its two pins.</p>
+<p><code>tools/can_check.py</code>, in this repository, is the computer's side, through a gs_usb adapter
+(candleLight, CANable): <code>listen</code>, <code>send</code>, <code>flood</code>, and <code>echo</code>, which sends numbered frames to a
+board running <code>can echo on</code> and checks that every one comes back, in order. An adapter keeps
+retrying a frame nobody acknowledged, even after it is closed and opened again; <code>can start</code> on
+the board acknowledges it and clears it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../host-link/" class="md-footer__link md-footer__link--prev" aria-label="Previous: The host link">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                The host link
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Next: Troubleshooting">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Troubleshooting
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","content.code.copy","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.8dcc8e9c.min.js"></script>
+      
+        <script src="../../javascripts/installer/ui.js" type="module"></script>
+      
+        <script src="../../javascripts/board/ui.js" type="module"></script>
+      
+        <script src="../../javascripts/api/ui.js" type="module"></script>
+      
+    
+  </body>
+</html>
